@@ -371,6 +371,21 @@
 
   ::selection{background:rgba(139,92,246,.35); color:#fff;}
 </style>
+<style>
+  /* mobile fixes */
+  html,body{overflow-x:hidden}
+  .layout,.content,.content section{min-width:0}
+  .content p,.content li,.content td{overflow-wrap:anywhere}
+  @media (max-width:760px){
+    .flow-row{flex-wrap:wrap;gap:8px}
+    .flow-desc{flex:1 1 100%}
+    table,thead,tbody,tr,td,th{display:block;width:100%}
+    thead{display:none}
+    tr{border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:10px 14px;margin-bottom:12px}
+    td{border:0!important;padding:6px 0!important}
+    td::before{content:attr(data-l);display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.55;margin-bottom:2px}
+  }
+</style>
 </head>
 <body>
 
@@ -379,7 +394,7 @@
   <span class="eyebrow">QuantumPlay · Data &amp; Privacy</span>
   <h1>Privacy Policy</h1>
   <p class="sub">A plain account of what QuantumPlay collects, why it's needed, and what stays on your own devices.</p>
-  <div class="meta"><span class="dot"></span> Last updated: July 28, 2026</div>
+  <div class="meta"><span class="dot"></span> Last updated: November 15, 2026</div>
 </header>
 
 <div class="layout">
@@ -393,9 +408,12 @@
       <li><a href="#data-flow">Where your data goes</a></li>
       <li><a href="#how-we-use">How we use it</a></li>
       <li><a href="#sharing">Third parties</a></li>
-      <li><a href="#retention">Storage &amp; retention</a></li>
+      <li><a href="#retention">Storage, location &amp; retention</a></li>
+      <li><a href="#local-sharing">Local sharing &amp; your servers</a></li>
       <li><a href="#security">Security</a></li>
       <li><a href="#your-choices">Your choices</a></li>
+      <li><a href="#delete-account">Delete your account</a></li>
+      <li><a href="#rights">Your rights</a></li>
       <li><a href="#children">Children's privacy</a></li>
       <li><a href="#changes">Changes to this policy</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -406,181 +424,271 @@
 
     <section id="overview">
       <div class="sec-head"><span class="sec-num">00</span><h2>Overview</h2></div>
-      <p>QuantumPlay is a media app built around <strong>your own files</strong>. Most of what you watch lives on your phone or tablet and is served directly to your TV over your local Wi-Fi — it is never uploaded to us. This policy explains the smaller set of data that <em>does</em> pass through our servers (your account, sync settings, and Watch Party session info), what device permissions we ask for and why, and the choices you have over all of it.</p>
+      <p>QuantumPlay is a media app built around <strong>your own files</strong>. Your videos and documents stay on your device and are streamed straight to your TV or to friends over your own network or a direct peer-to-peer connection — <strong>the files themselves are never uploaded to our servers</strong>. What does go to the cloud is the smaller set of data that makes accounts, TV sync, friends and Watch Party work: your account, profile, a list of your library titles, watch progress, pairing links and temporary Watch Party session data.</p>
+      <p>This policy explains exactly what that data is, who handles it, how long it is kept, and how to delete it.</p>
+      <div class="note"><strong>At a glance.</strong> No advertising. No analytics or crash-tracking SDKs. We do not sell your data. We do not collect your location, contacts, or the contents of your files. Your Private Vault PIN never leaves your device.</div>
     </section>
-
     <section id="data-we-collect">
       <div class="sec-head"><span class="sec-num">01</span><h2>Information we collect</h2></div>
-
       <h3>Account information</h3>
-      <p>When you create a QuantumPlay account, we collect your <strong>email address</strong> and store an authentication record for it. If you set a display name or profile photo, that's stored too and shown to devices you pair or watch with.</p>
+      <p>You can sign in with <strong>Google</strong> or with an <strong>email address and password</strong>. We receive your email address, a unique account ID, and — if you sign in with Google — your Google display name and profile photo. For email sign-ups we send a verification email. Authentication is handled by Firebase Authentication; your password is managed by Firebase and is never visible to us.</p>
 
-      <h3>Local media library</h3>
-      <p>To scan and organize your videos and documents, the app reads file metadata (titles, file paths, sizes, durations) from your device storage. This index is built and kept <strong>on your device</strong>; the underlying video and document files are never uploaded to our servers.</p>
+      <h3>Profile &amp; friends</h3>
+      <p>Your display name and profile photo are stored in your profile and shown to people you pair with, add as friends, or watch with. The Friends feature also stores:</p>
+      <ul>
+        <li>a personal <strong>friend code</strong>, your friend list, and friend / share requests you send or receive;</li>
+        <li>an entry in a <strong>name-searchable directory</strong> (display name, photo and account ID) so other signed-in users can find you by name;</li>
+        <li>your email address in a lookup index so that someone who already knows your <strong>full</strong> email address can find you — your email is never shown in the searchable name list, and the optional "discoverable by email" index can be switched off in the Friends settings;</li>
+        <li>your <strong>online / offline status</strong> while the app is open, so friends and Watch Party members can see when you are connected.</li>
+      </ul>
 
-      <h3>Watch activity</h3>
-      <p>We store your <strong>continue-watching progress</strong> (title, position, timestamp) tied to your account, so it can sync across your paired phone and TV.</p>
+      <h3>Library listing (not your files)</h3>
+      <p>To show your library on your paired TV and keep Continue Watching in sync, the app uploads a <strong>listing</strong> of the videos it finds on your device. For each item this can include the <strong>title or file name</strong>, its category (movie, show or other), the <strong>file path on your device</strong>, internal IDs, season and episode numbers, and the poster image address. The video and document files themselves, their contents, and your thumbnails are <strong>not</strong> uploaded. Videos you place in the Private Vault are removed from this synced listing.</p>
+      <p>Because file names and folder paths can reveal personal information, you may want to avoid signing in if you do not want a listing of your videos stored in the cloud — the app works offline without an account.</p>
+
+      <h3>Watch activity &amp; playback preferences</h3>
+      <p>For synced titles we store your <strong>resume position, total duration, last-played time</strong>, which device you last played on, and remembered audio/subtitle track choices, so playback continues across your phone and TV.</p>
 
       <h3>Device pairing data</h3>
-      <p>Pairing your phone to a TV creates a link record containing both devices' account IDs, device model, and the time of pairing, so your library can be found by devices you've authorized.</p>
+      <p>Pairing a TV creates a link record containing both devices' account IDs, <strong>device model</strong>, display name, profile photo, email address, and the time of pairing, so only devices you have authorised can see your library. Pending QR sign-in codes are short-lived.</p>
 
       <h3>Watch Party data</h3>
-      <p>Starting or joining a Watch Party creates a temporary session record: participant display names, profile photos, and whether each person's microphone or camera is active. This record is deleted when the session ends.</p>
+      <p>Hosting or joining a Watch Party creates a temporary room record: room code, participant names and photos, whether each person's microphone or camera is on, playback state (play / pause / position), <strong>chat messages</strong>, reactions, and the technical connection details (WebRTC session descriptions and network candidates, which include IP addresses) needed to connect participants. This record is removed when the party ends or the host disconnects. Same-Wi-Fi ("LAN") parties connect directly on your local network and do not need the internet.</p>
 
       <h3>Camera &amp; microphone</h3>
-      <p>If you scan a QR code or join a Watch Party video/voice call, we access your camera and/or microphone for that action only. Watch Party audio and video streams directly between participants' devices and are not recorded or stored by us.</p>
-    </section>
+      <p>The camera is used to scan QR codes (TV pairing, joining a room) and, if you turn it on, for Watch Party video. The microphone is used only for Watch Party voice. Audio and video travel directly between participants and are <strong>not recorded or stored by us</strong>. QR scanning runs on your device.</p>
 
+      <h3>Security &amp; app-integrity checks</h3>
+      <p>To block modified or unofficial copies and to support forced updates, the app uses <strong>Firebase App Check (Google Play Integrity)</strong> and <strong>Firebase Remote Config</strong>. These exchange an integrity attestation and an installation identifier with Google and fetch a minimum-version setting. They are not used for advertising or tracking.</p>
+
+      <h3>Stored only on your device</h3>
+      <ul>
+        <li>your library index, thumbnails, history cache, favourites and settings;</li>
+        <li>your <strong>Private Vault</strong> lock: only a salted PBKDF2 hash of your PIN or pattern is kept; fingerprint unlock is handled by Android and the app never receives biometric data;</li>
+        <li>saved <strong>network-source</strong> logins (SMB, FTP, SFTP, WebDAV), encrypted with a key held in the Android Keystore;</li>
+        <li>speech-recognition models and any subtitles or transcripts you generate — speech recognition runs <strong>fully on your device</strong>;</li>
+        <li>text and barcode recognition (Google ML Kit) runs on your device.</li>
+      </ul>
+
+      <h3>What we do not collect</h3>
+      <p>We do not collect your precise or approximate location, contacts, advertising ID, or the contents of your videos and documents, and QuantumPlay contains no advertising SDKs.</p>
+    </section>
     <section id="permissions">
       <div class="sec-head"><span class="sec-num">02</span><h2>Permissions explained</h2></div>
-      <p>Android will ask you to approve the following permissions. Each is tied to a specific feature — the app won't work correctly without them, but you can review or revoke any of them in your device Settings at any time.</p>
+      <p>Android asks you to approve these permissions. Each is tied to a specific feature, and you can review or revoke any of them in your device Settings at any time. Features that need a permission you have denied simply stay unavailable.</p>
 
       <div class="grid-cards">
         <div class="card">
           <div class="icon">📁</div>
           <h4>Storage / All files access</h4>
-          <p>Scans and plays the videos and documents already on your device.</p>
+          <p>Scans and plays the videos and documents on your device and powers the built-in file Explorer. Only used to read, play and manage files you open or organise.</p>
         </div>
         <div class="card">
           <div class="icon">📷</div>
           <h4>Camera</h4>
-          <p>Scans TV pairing QR codes and powers Watch Party video calls.</p>
+          <p>Scans QR codes and, if you enable it, shows your video in a Watch Party.</p>
         </div>
         <div class="card">
           <div class="icon">🎙️</div>
           <h4>Microphone</h4>
-          <p>Used only during an active Watch Party voice or video call.</p>
+          <p>Used only for voice in an active Watch Party.</p>
         </div>
         <div class="card">
           <div class="icon">📶</div>
-          <h4>Wi‑Fi / network state</h4>
-          <p>Discovers and streams to your TV over your local network.</p>
+          <h4>Wi-Fi / network state &amp; multicast</h4>
+          <p>Finds your TV and nearby same-Wi-Fi parties, and runs local sharing.</p>
         </div>
         <div class="card">
           <div class="icon">🔔</div>
           <h4>Notifications</h4>
-          <p>Shows playback controls and the streaming-service status while active.</p>
+          <p>Playback controls, streaming status, and friend / share alerts.</p>
         </div>
         <div class="card">
           <div class="icon">⚡</div>
-          <h4>Wake lock / foreground service</h4>
-          <p>Keeps streaming to your TV running while the app is backgrounded.</p>
+          <h4>Foreground services &amp; wake lock</h4>
+          <p>Keeps playback, TV streaming, Watch Party hosting and library sharing running in the background.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🔋</div>
+          <h4>Battery-optimisation exemption</h4>
+          <p>Optional. Asked once so TV streaming can continue with the screen off.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🔒</div>
+          <h4>Biometric</h4>
+          <p>Lets you unlock the Private Vault with your fingerprint; handled by Android.</p>
         </div>
       </div>
     </section>
-
     <section id="data-flow">
       <div class="sec-head"><span class="sec-num">03</span><h2>Where your data goes</h2></div>
-      <p>Not everything goes to the same place. Here's the actual route each type of data takes:</p>
+      <p>Not everything goes to the same place. Here is the route each type of data takes:</p>
 
       <div class="flow">
         <div class="flow-row">
           <span class="flow-node you">Your phone</span>
           <span class="flow-arrow"></span>
           <span class="flow-node">Your TV</span>
-          <span class="flow-desc">Video files, streamed directly over your Wi‑Fi network</span>
+          <span class="flow-desc">Video files, streamed directly over your Wi-Fi</span>
           <span class="flow-tag local">Local only</span>
         </div>
         <div class="flow-row">
           <span class="flow-node you">Your device</span>
           <span class="flow-arrow"></span>
           <span class="flow-node">Firebase</span>
-          <span class="flow-desc">Account, watch progress, pairing links, Watch Party room metadata</span>
+          <span class="flow-desc">Account, profile, friends, library listing, watch progress, pairing links, Watch Party room data</span>
           <span class="flow-tag cloud">Cloud sync</span>
         </div>
         <div class="flow-row">
           <span class="flow-node you">Watch Party host</span>
           <span class="flow-arrow"></span>
-          <span class="flow-node">Watch Party guest</span>
-          <span class="flow-desc">Live audio/video and file chunks, sent peer‑to‑peer via WebRTC</span>
-          <span class="flow-tag p2p">Peer‑to‑peer</span>
+          <span class="flow-node">Guest</span>
+          <span class="flow-desc">Live audio, video and playback, sent peer-to-peer (WebRTC); a relay is used only if a direct link fails</span>
+          <span class="flow-tag p2p">Peer-to-peer</span>
         </div>
         <div class="flow-row">
           <span class="flow-node you">Your device</span>
           <span class="flow-arrow"></span>
           <span class="flow-node">TMDB</span>
-          <span class="flow-desc">Title lookups only, to fetch posters, ratings and descriptions</span>
+          <span class="flow-desc">Title and year looked up for posters, ratings and descriptions</span>
           <span class="flow-tag cloud">Third party</span>
+        </div>
+        <div class="flow-row">
+          <span class="flow-node you">Your device</span>
+          <span class="flow-arrow"></span>
+          <span class="flow-node">Your servers</span>
+          <span class="flow-desc">SMB / FTP / SFTP / WebDAV sources you add, and library sharing over your Wi-Fi</span>
+          <span class="flow-tag local">Local network</span>
         </div>
       </div>
     </section>
-
     <section id="how-we-use">
       <div class="sec-head"><span class="sec-num">04</span><h2>How we use it</h2></div>
       <ul>
-        <li><strong>To operate the app</strong> — authenticating you, keeping your library in sync across your own devices, and pairing your phone with a TV.</li>
-        <li><strong>To provide Watch Party</strong> — connecting participants, showing who's in a session, and relaying playback commands (play, pause, seek) between devices.</li>
-        <li><strong>To display metadata</strong> — matching your local files against TMDB to show posters, cast info, and descriptions.</li>
-        <li><strong>To maintain security</strong> — verifying your email, protecting your account, and preventing unauthorized access to your paired devices.</li>
+        <li><strong>Operate the app</strong> — sign you in, keep your library and progress in sync across your devices, and pair your phone with a TV.</li>
+        <li><strong>Provide social features</strong> — friend search, requests, sharing and Watch Party (connecting people, showing who is in a session, relaying playback commands and chat).</li>
+        <li><strong>Show metadata</strong> — match your file names to TMDB to display posters, ratings and descriptions.</li>
+        <li><strong>Protect the service</strong> — verify email, block modified copies, enforce minimum versions, and prevent unauthorised access to paired devices.</li>
+        <li><strong>Send service emails</strong> — account verification, password reset, and an account-deletion confirmation.</li>
       </ul>
-      <p>We do not use your data for advertising, and we do not sell it.</p>
+      <p>We do not use your data for advertising, profiling or analytics, and we do not sell it.</p>
     </section>
-
     <section id="sharing">
       <div class="sec-head"><span class="sec-num">05</span><h2>Third parties</h2></div>
-      <p>QuantumPlay relies on a small number of infrastructure providers to function. We don't share your data beyond what's required for these services to work:</p>
+      <p>We rely on a small number of providers and share only what is needed for each to work. We do not sell your information or share it for advertising.</p>
       <table>
         <thead>
           <tr><th>Service</th><th>Purpose</th><th>What it sees</th></tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong>Firebase (Google)</strong></td>
-            <td>Authentication, account sync, TV pairing, Watch Party signaling</td>
-            <td>Email, display name, photo, watch progress, device pairing IDs</td>
+            <td data-l="Service"><strong>Firebase (Google)</strong></td>
+            <td data-l="Purpose">Authentication, Realtime Database (sync, friends, pairing, Watch Party signalling), App Check, Remote Config</td>
+            <td data-l="What it sees">Email, name, photo, library listing, watch progress, pairing and room data, IP address, installation identifier</td>
           </tr>
           <tr>
-            <td><strong>TMDB</strong></td>
-            <td>Movie and show metadata</td>
-            <td>Title search queries only — no account or personal data</td>
+            <td data-l="Service"><strong>Google Sign-In</strong></td>
+            <td data-l="Purpose">Optional sign-in with Google</td>
+            <td data-l="What it sees">Your Google account email, name and photo, as you approve</td>
           </tr>
           <tr>
-            <td><strong>Google Cast</strong></td>
-            <td>Casting to supported devices, when used</td>
-            <td>Playback session info while casting is active</td>
+            <td data-l="Service"><strong>Google STUN servers</strong></td>
+            <td data-l="Purpose">Help Watch Party and TV-link devices find a direct route</td>
+            <td data-l="What it sees">Your IP address</td>
+          </tr>
+          <tr>
+            <td data-l="Service"><strong>Open Relay by Metered (TURN)</strong></td>
+            <td data-l="Purpose">Fallback relay when a direct peer-to-peer link is impossible</td>
+            <td data-l="What it sees">Your IP address and the encrypted media stream passing through; not recorded by us</td>
+          </tr>
+          <tr>
+            <td data-l="Service"><strong>TMDB</strong></td>
+            <td data-l="Purpose">Movie and show metadata, posters</td>
+            <td data-l="What it sees">Title and year parsed from file names, and your IP address; no account data</td>
+          </tr>
+          <tr>
+            <td data-l="Service"><strong>Cloudflare (DNS-over-HTTPS)</strong></td>
+            <td data-l="Purpose">Reliable lookup of the TMDB address on networks that block it</td>
+            <td data-l="What it sees">The domain name being looked up</td>
+          </tr>
+          <tr>
+            <td data-l="Service"><strong>Google Cast</strong></td>
+            <td data-l="Purpose">Casting to supported devices, when used</td>
+            <td data-l="What it sees">Playback session information while casting</td>
+          </tr>
+          <tr>
+            <td data-l="Service"><strong>Alphacephei (Vosk models)</strong></td>
+            <td data-l="Purpose">One-time download of the on-device speech model when you enable Dialogue tools</td>
+            <td data-l="What it sees">Your IP address; no account data</td>
+          </tr>
+          <tr>
+            <td data-l="Service"><strong>Email delivery provider</strong></td>
+            <td data-l="Purpose">Sends account-deletion confirmation emails</td>
+            <td data-l="What it sees">Your email address and display name</td>
           </tr>
         </tbody>
       </table>
+      <p>Content you open from a service you add yourself (your own NAS, a streaming site's search link, a casting device) is governed by that service's own policy.</p>
     </section>
-
     <section id="retention">
-      <div class="sec-head"><span class="sec-num">06</span><h2>Storage &amp; retention</h2></div>
+      <div class="sec-head"><span class="sec-num">06</span><h2>Storage, location &amp; retention</h2></div>
       <ul>
-        <li><strong>Your media files</strong> never leave your device unless you personally stream them to a TV you've paired, over your own network.</li>
-        <li><strong>Account and sync data</strong> is stored in Firebase and kept for as long as your account is active.</li>
-        <li><strong>Watch Party session data</strong> is temporary and removed once the session ends.</li>
-        <li><strong>Device pairing links</strong> persist until you disconnect a TV from your account, at which point both sides of the link are removed.</li>
+        <li><strong>Where:</strong> account and sync data is stored in Google Firebase, in the <strong>Asia-Southeast (Singapore)</strong> region. If you use QuantumPlay from another country, your data is transferred to and processed there, and by the providers listed above.</li>
+        <li><strong>Account, profile and library listing:</strong> kept until you delete your account or remove the item.</li>
+        <li><strong>Watch progress and track preferences:</strong> kept until you delete your account or the title is removed from your synced library.</li>
+        <li><strong>Pairing links:</strong> kept until you disconnect the TV (both sides are removed) or delete your account.</li>
+        <li><strong>Watch Party data:</strong> temporary; removed when the party ends or the host disconnects.</li>
+        <li><strong>Local data</strong> on your device stays there until you clear the app's data or uninstall it. Your device's own backup service may include app data according to your Android backup settings.</li>
       </ul>
     </section>
-
+    <section id="local-sharing">
+      <div class="sec-head"><span class="sec-num">07</span><h2>Local sharing &amp; your own servers</h2></div>
+      <p>QuantumPlay can run small servers on your phone — <strong>Share Library</strong> (WebDAV / FTP), a casting web server, and the TV streaming engine — and can connect to servers you add (SMB, FTP, SFTP, WebDAV). These work over your local network or the addresses you enter; we do not see or relay that traffic.</p>
+      <ul>
+        <li>Library sharing is <strong>off until you turn it on</strong>, protected by a username and password you can see and change, and shares only the folders you choose.</li>
+        <li>Some local connections use plain HTTP or FTP, which are not encrypted. Use them only on networks you trust.</li>
+      </ul>
+    </section>
     <section id="security">
-      <div class="sec-head"><span class="sec-num">07</span><h2>Security</h2></div>
-      <p>Account access is protected by Firebase Authentication with email verification. Device-to-device connections (TV pairing, Watch Party) use authenticated tokens scoped to your account, so only devices you've explicitly linked can reach your library. No method of transmission or storage is completely secure, but we apply industry-standard practices to protect your information.</p>
+      <div class="sec-head"><span class="sec-num">08</span><h2>Security</h2></div>
+      <p>Account access is protected by Firebase Authentication, with email verification for email sign-ups. Connections to Firebase use encryption in transit, and App Check helps ensure requests come from the genuine app. TV pairing and Watch Party use account-scoped tokens, so only devices you link or rooms you join can reach your data. Saved network logins are encrypted with the Android Keystore and the Vault stores only a salted hash. No method of transmission or storage is completely secure, so we cannot guarantee absolute security.</p>
     </section>
-
     <section id="your-choices">
-      <div class="sec-head"><span class="sec-num">08</span><h2>Your choices</h2></div>
+      <div class="sec-head"><span class="sec-num">09</span><h2>Your choices</h2></div>
       <ul>
-        <li><strong>Revoke permissions</strong> anytime from your device's Settings — the app will prompt again only when a feature needs them.</li>
-        <li><strong>Disconnect a paired TV</strong> from Settings to immediately remove both sides of the link.</li>
-        <li><strong>End a Watch Party</strong> to remove its session data.</li>
-        <li><strong>Delete your account</strong> from Settings, which removes your authentication record and associated sync data.</li>
+        <li><strong>Use it offline.</strong> Local playback, the Explorer, documents and the Vault work without an account.</li>
+        <li><strong>Permissions.</strong> Revoke any permission in your device Settings at any time.</li>
+        <li><strong>Visibility.</strong> Turn off "discoverable by email" in Friends; remove friends at any time.</li>
+        <li><strong>TV links.</strong> Disconnect a paired TV from Settings to remove both sides of the link.</li>
+        <li><strong>Watch Party.</strong> End the party to remove its session data.</li>
+        <li><strong>Private Vault.</strong> Videos in the Vault are removed from your synced library listing.</li>
+        <li><strong>Delete your account</strong> — see the next section.</li>
       </ul>
     </section>
-
+    <section id="delete-account">
+      <div class="sec-head"><span class="sec-num">10</span><h2>Delete your account &amp; data</h2></div>
+      <h3>In the app</h3>
+      <p>Open <strong>Settings (profile) → Account → Delete account</strong> and confirm. This removes your sign-in record, profile, synced library listing, watch progress and track preferences, and your TV pairing links, and sends you a confirmation email.</p>
+      <h3>By email</h3>
+      <p>If you cannot access the app, email <a href="mailto:arghabasu248@gmail.com">arghabasu248@gmail.com</a> from the address on your account with the subject <strong>"Delete my QuantumPlay account"</strong>. We will delete it within 30 days.</p>
+      <h3>What may remain</h3>
+      <p>Your <strong>friend-search entry</strong> (name, photo, account ID), <strong>friend code</strong> and email lookup entry are not yet removed automatically by in-app deletion — email us and we will remove them. Friends may still see your name in their own friend list or past chat until they remove it, and standard backups at our providers may persist for a short time before being overwritten. Files that are only on your device are never affected.</p>
+    </section>
+    <section id="rights">
+      <div class="sec-head"><span class="sec-num">11</span><h2>Your rights</h2></div>
+      <p>Depending on where you live (for example under the EU/UK GDPR, India's Digital Personal Data Protection Act, or California law) you may have the right to access, correct, delete or export your personal data, to withdraw consent, and to complain to a data-protection authority. We process data on the basis of providing the service you asked for (contract), your consent (permissions and optional features), and our legitimate interest in keeping the service secure. To exercise a right, contact us below; we will respond within a reasonable time and in any case within the period required by law.</p>
+    </section>
     <section id="children">
-      <div class="sec-head"><span class="sec-num">09</span><h2>Children's privacy</h2></div>
-      <p>QuantumPlay is not directed at children under 13, and we do not knowingly collect personal information from them. If you believe a child has provided us with personal data, contact us and we'll remove it.</p>
+      <div class="sec-head"><span class="sec-num">12</span><h2>Children's privacy</h2></div>
+      <p>QuantumPlay is not directed at children under 13 (or under 16 where local law requires), and we do not knowingly collect their personal information. If you believe a child has given us personal data, contact us and we will delete it.</p>
     </section>
-
     <section id="changes">
-      <div class="sec-head"><span class="sec-num">10</span><h2>Changes to this policy</h2></div>
-      <p>If this policy changes, we'll update the "Last updated" date at the top of this page. Significant changes will be notified in-app.</p>
+      <div class="sec-head"><span class="sec-num">13</span><h2>Changes to this policy</h2></div>
+      <p>If we change what we collect or how we use it, we will update this page and the "Last updated" date, and tell you in the app for significant changes. The version at this address is always the current one.</p>
     </section>
-
     <section id="contact">
-      <div class="sec-head"><span class="sec-num">11</span><h2>Contact</h2></div>
-      <p>Questions about this policy or your data can be sent to <a href="mailto:arghabasu248@gmail.com">arghabasu248@gmail.com</a>.</p>
+      <div class="sec-head"><span class="sec-num">14</span><h2>Contact</h2></div>
+      <p>Developer: <strong>Argha Basu</strong> (QuantumPlay). Questions, requests or complaints about this policy or your data: <a href="mailto:arghabasu248@gmail.com">arghabasu248@gmail.com</a>. This address is also our contact for privacy grievances.</p>
     </section>
 
   </main>
