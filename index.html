@@ -394,7 +394,7 @@
   <span class="eyebrow">QuantumPlay · Data &amp; Privacy</span>
   <h1>Privacy Policy</h1>
   <p class="sub">A plain account of what QuantumPlay collects, why it's needed, and what stays on your own devices.</p>
-  <div class="meta"><span class="dot"></span> Last updated: November 15, 2026</div>
+  <div class="meta"><span class="dot"></span> Last updated: November 28, 2026</div>
 </header>
 
 <div class="layout">
@@ -454,6 +454,12 @@
 
       <h3>Watch Party data</h3>
       <p>Hosting or joining a Watch Party creates a temporary room record: room code, participant names and photos, whether each person's microphone or camera is on, playback state (play / pause / position), <strong>chat messages</strong>, reactions, and the technical connection details (WebRTC session descriptions and network candidates, which include IP addresses) needed to connect participants. This record is removed when the party ends or the host disconnects. Same-Wi-Fi ("LAN") parties connect directly on your local network and do not need the internet.</p>
+
+      <h3>Messages from the developer</h3>
+      <p>We may send you in-app messages, such as app updates or requests for feedback. Each message is stored once in Firebase (title, text, optional images and a badge such as "Update" or "Feedback"), and a small copy is placed in your notification inbox together with a read / unread status. Messages are sent either to all users or, occasionally, to one user. We also record which admin account sent a message, when, and how many users received it. These are service messages, never advertising.</p>
+
+      <h3>Feedback &amp; support requests</h3>
+      <p>If you send feedback or a deletion request from the app, we store your message, display name, email address, app version, device model, app mode, and the status of your request together with any note we write back to you, so that we can reply and act on it. You can see the status of your own requests in the app.</p>
 
       <h3>Camera &amp; microphone</h3>
       <p>The camera is used to scan QR codes (TV pairing, joining a room) and, if you turn it on, for Watch Party video. The microphone is used only for Watch Party voice. Audio and video travel directly between participants and are <strong>not recorded or stored by us</strong>. QR scanning runs on your device.</p>
@@ -536,7 +542,7 @@
           <span class="flow-node you">Your device</span>
           <span class="flow-arrow"></span>
           <span class="flow-node">Firebase</span>
-          <span class="flow-desc">Account, profile, friends, library listing, watch progress, pairing links, Watch Party room data</span>
+          <span class="flow-desc">Account, profile, friends, library listing, watch progress, pairing links, Watch Party room data, developer messages, feedback requests</span>
           <span class="flow-tag cloud">Cloud sync</span>
         </div>
         <div class="flow-row">
@@ -570,6 +576,8 @@
         <li><strong>Show metadata</strong> — match your file names to TMDB to display posters, ratings and descriptions.</li>
         <li><strong>Protect the service</strong> — verify email, block modified copies, enforce minimum versions, and prevent unauthorised access to paired devices.</li>
         <li><strong>Send service emails</strong> — account verification, password reset, and an account-deletion confirmation.</li>
+        <li><strong>Send service messages</strong> — tell you about app updates and ask for your feedback through in-app messages.</li>
+        <li><strong>Handle your requests</strong> — read and answer feedback and deletion requests you send us.</li>
       </ul>
       <p>We do not use your data for advertising, profiling or analytics, and we do not sell it.</p>
     </section>
@@ -583,8 +591,8 @@
         <tbody>
           <tr>
             <td data-l="Service"><strong>Firebase (Google)</strong></td>
-            <td data-l="Purpose">Authentication, Realtime Database (sync, friends, pairing, Watch Party signalling), App Check, Remote Config</td>
-            <td data-l="What it sees">Email, name, photo, library listing, watch progress, pairing and room data, IP address, installation identifier</td>
+            <td data-l="Purpose">Authentication, Realtime Database (sync, friends, pairing, Watch Party signalling, developer messages, feedback requests), App Check, Remote Config</td>
+            <td data-l="What it sees">Email, name, photo, library listing, watch progress, pairing and room data, messages and feedback requests, IP address, installation identifier</td>
           </tr>
           <tr>
             <td data-l="Service"><strong>Google Sign-In</strong></td>
@@ -638,6 +646,8 @@
         <li><strong>Watch progress and track preferences:</strong> kept until you delete your account or the title is removed from your synced library.</li>
         <li><strong>Pairing links:</strong> kept until you disconnect the TV (both sides are removed) or delete your account.</li>
         <li><strong>Watch Party data:</strong> temporary; removed when the party ends or the host disconnects.</li>
+        <li><strong>Developer messages:</strong> the copy in your notification inbox stays until you delete your account. The stored original of a message sent to all users contains no personal data about you and may be kept. Any message in your inbox can be removed on request.</li>
+        <li><strong>Feedback and support requests:</strong> kept so we can answer you and keep a record of what was asked and done. For deletion requests, once the deletion is completed we remove your name, email and message from the retained record.</li>
         <li><strong>Local data</strong> on your device stays there until you clear the app's data or uninstall it. Your device's own backup service may include app data according to your Android backup settings.</li>
       </ul>
     </section>
@@ -652,6 +662,7 @@
     <section id="security">
       <div class="sec-head"><span class="sec-num">08</span><h2>Security</h2></div>
       <p>Account access is protected by Firebase Authentication, with email verification for email sign-ups. Connections to Firebase use encryption in transit, and App Check helps ensure requests come from the genuine app. TV pairing and Watch Party use account-scoped tokens, so only devices you link or rooms you join can reach your data. Saved network logins are encrypted with the Android Keystore and the Vault stores only a salted hash. No method of transmission or storage is completely secure, so we cannot guarantee absolute security.</p>
+      <p>The developer can view account information (such as name, email, activity dates and sync status) through a private admin tool, only to provide support, handle your requests, send service messages and respond to legal obligations. Access is limited to the developer's own admin account.</p>
     </section>
     <section id="your-choices">
       <div class="sec-head"><span class="sec-num">09</span><h2>Your choices</h2></div>
@@ -672,7 +683,7 @@
       <h3>By email</h3>
       <p>If you cannot access the app, email <a href="mailto:arghabasu248@gmail.com">arghabasu248@gmail.com</a> from the address on your account with the subject <strong>"Delete my QuantumPlay account"</strong>. We will delete it within 30 days.</p>
       <h3>What may remain</h3>
-      <p>Your <strong>friend-search entry</strong> (name, photo, account ID), <strong>friend code</strong> and email lookup entry are not yet removed automatically by in-app deletion — email us and we will remove them. Friends may still see your name in their own friend list or past chat until they remove it, and standard backups at our providers may persist for a short time before being overwritten. Files that are only on your device are never affected.</p>
+      <p>Your <strong>friend-search entry</strong> (name, photo, account ID), <strong>friend code</strong> and email lookup entry are not yet removed automatically by in-app deletion — email us and we will remove them. Friends may still see your name in their own friend list or past chat until they remove it, and standard backups at our providers may persist for a short time before being overwritten. A record of a feedback or deletion request may be kept as an audit trail, with your name, email and message removed once the deletion is complete. Files that are only on your device are never affected.</p>
     </section>
     <section id="rights">
       <div class="sec-head"><span class="sec-num">11</span><h2>Your rights</h2></div>
